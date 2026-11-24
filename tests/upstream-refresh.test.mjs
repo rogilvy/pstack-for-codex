@@ -58,15 +58,17 @@ test("refresh ledger pins every source addition, change and deletion", async () 
   const current = new Map(lock.files.map((entry) => [entry.path, entry.sha256]));
   const changed = [...current].filter(([name, hash]) => previous.get(name) !== hash);
   const deleted = [...previous].filter(([name]) => !current.has(name));
-  assert.equal(changed.length, 462);
-  assert.equal(deleted.length, 7);
+  assert.equal(changed.length, 89);
+  assert.equal(deleted.length, 24);
   assert.deepEqual(new Set(map.refreshDecisions.map((entry) => entry.path)), new Set([...changed, ...deleted].map(([name]) => name)));
   const additions = map.refreshDecisions.filter((entry) => entry.kind === "added").map((entry) => entry.path);
-  assert.equal(additions.length, 411);
-  assert.equal(additions.filter((name) => name.startsWith("skills/statechart/")).length, 407);
-  for (const name of ["create-formal-verification-skill", "maintain-formal-verification-skill", "ketchup-video", "statechart"]) {
-    assert.ok(additions.includes(`skills/${name}/SKILL.md`));
-  }
+  assert.deepEqual(additions.sort(), [
+    "skills/poteto-mode/worker.md",
+    "skills/reframe/SKILL.md",
+    "skills/statechart/scripts/janitor.ts",
+    "skills/statechart/scripts/kill.ts",
+    "skills/statechart/scripts/test/drawn.ts",
+  ]);
   for (const decision of map.refreshDecisions) {
     assert.equal(decision.oldSha256, previous.get(decision.path) ?? null);
     assert.equal(decision.newSha256, current.get(decision.path) ?? null);

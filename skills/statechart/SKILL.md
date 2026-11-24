@@ -17,7 +17,7 @@ Work in a scratch folder outside the repo. Write a TLA+ spec and its config. The
 <skill dir>/scripts/statechart SPEC.tla [--config FILE] [--view FILE] [--out DIR]
 ```
 
-The launcher requires Node 22.18–22.x or 23.6+, Bun 1.1.5+, or Deno 2+. It also requires a POSIX shell. Check these capabilities before running; plugin discovery itself does not require them.
+The launcher requires Node 22.18–22.x or 23.6+, Bun 1.1.5+, or Deno 2+. On native Windows, invoke the TypeScript entry point directly with `node --disable-warning=ExperimentalWarning <skill dir>/scripts/statechart.ts`. Check these capabilities before running; plugin discovery itself does not require them.
 
 Use an installed TLC 1.7.4 JAR via `TLA2TOOLS` and Java 11+ via `JAVA` (or `java` on PATH). Otherwise the launcher looks for the pinned TLC 1.7.4 and Temurin 25 tools in an existing mise installation. It does not install missing tools by default. Only after installation and network access are authorized, set `STATECHART_ALLOW_INSTALL=1` for that invocation to allow mise to install those pinned tools. If unavailable or unauthorized, report the exact prerequisite and stop the live check. Do not claim that replay fixtures prove a new model.
 

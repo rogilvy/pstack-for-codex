@@ -37,6 +37,7 @@ The default answer is `$poteto-mode`, which runs most of the others when its ste
 |---|---|
 | Do any non-trivial task with rigor | [`$poteto-mode`](../poteto-mode/SKILL.md) |
 | Get a deeper prompt with expert methods, raw sources, and an outside check, without executing the task | [`$sharpen`](../sharpen/SKILL.md) |
+| Learn the technical terms for a problem and rewrite the description using verified sources | [`$reframe`](../reframe/SKILL.md) |
 | Catch up on this chat with every waiting call decidable from the reply alone | [`$ketchup`](../ketchup/SKILL.md) |
 | Get that catch-up as a subtitled video, with waiting calls in text | [`$ketchup-video`](../ketchup-video/SKILL.md) |
 | Know how code works now, or where new code should live | [`$how`](../how/SKILL.md) |

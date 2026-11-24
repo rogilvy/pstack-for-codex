@@ -15,15 +15,15 @@ test("fork and upstream identities remain separate", async () => {
     readJson("package.json"),
     readJson("upstream.lock.json"),
   ]);
-  assert.equal(manifest.version, "0.5.1");
-  assert.equal(packageJson.version, "0.5.1");
+  assert.equal(manifest.version, "0.6.0");
+  assert.equal(packageJson.version, "0.6.0");
   const packageLock = await readJson("package-lock.json");
   assert.equal(packageLock.version, packageJson.version);
   assert.equal(packageLock.packages[""].version, packageJson.version);
   assert.deepEqual(packageLock.packages[""].engines, packageJson.engines);
-  assert.equal(lock.source.version, "0.15.36");
-  assert.equal(lock.source.commit, "6b0300214a09fd6029cfb7077043125758cd1fd2");
-  assert.equal(lock.inventory.fileCount, 573);
+  assert.equal(lock.source.version, "0.15.48");
+  assert.equal(lock.source.commit, "005d8f6e8ec057b738adcd08a08b30db0478402d");
+  assert.equal(lock.inventory.fileCount, 554);
 });
 
 test("inventory accounts for every upstream file, skill, and playbook", async () => {
@@ -32,8 +32,8 @@ test("inventory accounts for every upstream file, skill, and playbook", async ()
     readJson("compatibility/pstack-map.json"),
     listSkillRecords(root),
   ]);
-  assert.equal(new Set(lock.files.map((entry) => entry.path)).size, 573);
-  assert.equal(compatibility.entries.length, 573);
+  assert.equal(new Set(lock.files.map((entry) => entry.path)).size, 554);
+  assert.equal(compatibility.entries.length, 554);
   assert.deepEqual(
     new Set(compatibility.entries.map((entry) => entry.upstreamPath)),
     new Set(lock.files.map((entry) => entry.path)),
@@ -43,7 +43,7 @@ test("inventory accounts for every upstream file, skill, and playbook", async ()
     .map((entry) => entry.path.match(/^skills\/([^/]+)\/SKILL\.md$/)?.[1])
     .filter(Boolean)
     .sort();
-  assert.equal(upstreamSkills.length, 58);
+  assert.equal(upstreamSkills.length, 59);
   assert.equal(records.length, EXPECTED_SKILL_COUNT);
   assert.deepEqual(
     records.map((record) => record.directory).filter((name) => name !== "setup-benny").sort(),
@@ -55,10 +55,10 @@ test("inventory accounts for every upstream file, skill, and playbook", async ()
     .map((entry) => entry.path.match(/^skills\/poteto-mode\/playbooks\/([^/]+)\.md$/)?.[1])
     .filter(Boolean)
     .sort();
-  assert.equal(playbooks.length, 23);
+  assert.equal(playbooks.length, 22);
 });
 
-test("behavioral coverage maps all 58 upstream skills and all 23 playbooks", async () => {
+test("behavioral coverage maps all 59 upstream skills and all 22 playbooks", async () => {
   const [lock, coverage, representative] = await Promise.all([
     readJson("upstream.lock.json"),
     readJson("evals/cases/coverage.yaml"),
@@ -73,7 +73,7 @@ test("behavioral coverage maps all 58 upstream skills and all 23 playbooks", asy
     .filter(Boolean)
     .sort();
   assert.deepEqual(coverage.upstream_skills.map((entry) => entry.id.slice(6)).sort(), upstreamSkills);
-  assert.deepEqual(coverage.playbooks.map((entry) => entry.id.slice(9)).sort(), playbooks);
+  assert.deepEqual(coverage.playbooks.map((entry) => entry.id.slice(9)).filter((name) => name !== "orchestrate").sort(), playbooks);
   for (const entry of [...coverage.upstream_skills, ...coverage.playbooks]) {
     assert.equal(entry.verdict, "passed-offline-contract");
     assert.match(entry.disposition, /explicit-only/);

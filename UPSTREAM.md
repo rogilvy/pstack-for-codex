@@ -1,13 +1,13 @@
 # Upstream maintenance
 
-This repository derives from `pstack` in `https://github.com/cursor/plugins`. The locked source is version `0.15.36` at commit `6b0300214a09fd6029cfb7077043125758cd1fd2`.
+This repository derives from `pstack` in `https://github.com/cursor/plugins`. The locked source is version `0.15.48` at commit `005d8f6e8ec057b738adcd08a08b30db0478402d`.
 
 The delivered repository contains only the modified Codex version. Do not push a raw upstream branch or snapshot commit. Do not keep an upstream remote in the delivered checkout.
 
 ## Provenance files
 
 - [`NOTICE`](./NOTICE) records attribution and the source commit.
-- [`upstream.lock.json`](./upstream.lock.json) records the 573 source paths, sizes, and SHA-256 hashes.
+- [`upstream.lock.json`](./upstream.lock.json) records the 554 source paths, sizes, and SHA-256 hashes.
 - [`compatibility/pstack-map.json`](./compatibility/pstack-map.json) assigns each source path a Codex path, classification, invariant, and validation. Its `refresh.fromFiles` inventory and `refreshDecisions` ledger prove the completed refresh delta.
 - [`compatibility/report.md`](./compatibility/report.md) is the generated human-readable report.
 
@@ -19,12 +19,12 @@ Use a temporary local source checkout. The import helper removes its own tempora
 node scripts/import-upstream.mjs \
   --source https://github.com/cursor/plugins \
   --subdirectory pstack \
-  --commit 6b0300214a09fd6029cfb7077043125758cd1fd2 \
+  --commit 005d8f6e8ec057b738adcd08a08b30db0478402d \
   --verify-lock \
   --dry-run
 ```
 
-The command must report `Verified 573 files`.
+The command must report `Verified 554 files`.
 
 ## Review a newer source commit
 

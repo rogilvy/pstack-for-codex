@@ -21,7 +21,7 @@ codex plugin list --json
 
 The current validation environment uses Codex CLI `0.167.0-alpha.4`. An installation listing is not proof of prompt-time skill dispatch. The release suite checks the installed artifact; start a new task to exercise skill discovery. See the release report for checks actually completed.
 
-All 59 skills require explicit invocation. Codex stores their full identities under the `pstack-for-codex` namespace. In a prompt, invoke a skill with its registered `$name`:
+All 60 skills require explicit invocation. Codex stores their full identities under the `pstack-for-codex` namespace. In a prompt, invoke a skill with its registered `$name`:
 
 ```text
 $poteto-mode add a --json flag to this command. Keep text output byte-identical. Verify both modes.
@@ -138,5 +138,7 @@ See [Codex adaptation notes](./docs/codex-adaptation.md) for the behavioral chan
 ## License
 
 MIT. See [LICENSE](./LICENSE) and [NOTICE](./NOTICE).
+
+The 0.6.0 refresh tracks upstream pstack 0.15.48 at `005d8f6e8ec057b738adcd08a08b30db0478402d`. It adds the explicit-only `$reframe` skill and updates Statechart rendering, diagnostics, and worker cleanup. The Codex orchestration playbook, plan checker, and installed PR watcher remain available.
 
 The 0.5.0 refresh tracks upstream pstack 0.15.36 at `6b0300214a09fd6029cfb7077043125758cd1fd2`. It includes 58 upstream skills plus the Codex-only `$setup-benny`, adds formal verification, statecharts, and video catch-ups, and updates executable review and agentic orchestration. Codex authority, explicit-only discovery, profile inheritance, and supported history access remain enforced.
