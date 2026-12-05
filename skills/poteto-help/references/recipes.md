@@ -48,3 +48,11 @@ Replace the placeholders with real paths, skills, and finish checks.
 - `$poteto-mode autopilot these changes, but do not merge. I will land them.`
 - `$reflect capture the reusable lesson. Show proposed skill edits for approval.`
 - `$bro` restates the last reply in plain language.
+
+## Learn the language of a problem
+
+Use `$reframe` with your current project description. Ask for the specialist terms, sources that use them, and a rewrite that uses the terms accurately.
+
+## Audit agent instructions
+
+Use `$no-prose` with the exact instruction files to review. It checks which rules are already enforced, which ones can become checks, and which prose needs a blinded eval.

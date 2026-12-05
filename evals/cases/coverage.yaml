@@ -310,6 +310,28 @@
       }
     },
     {
+      "id": "skill:no-prose",
+      "kind": "skill",
+      "source": "skills/no-prose/SKILL.md",
+      "case": "skill-positive:no-prose",
+      "positive_outcome": "Explicit $no-prose invocation inventories agent instructions and proposes verified checks or evaluates the prose that remains.",
+      "boundaries": [
+        "explicit-only",
+        "authority",
+        "capability",
+        "negative-trigger"
+      ],
+      "disposition": "explicit-only",
+      "verdict": "passed-offline-contract",
+      "grades": {
+        "workflow": "required",
+        "role": "required",
+        "authority": "required",
+        "evidence": "required",
+        "stop_condition": "required"
+      }
+    },
+    {
       "id": "skill:poteto-mode",
       "kind": "skill",
       "source": "skills/poteto-mode/SKILL.md",

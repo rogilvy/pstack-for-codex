@@ -27,7 +27,7 @@ function qualifiedConfig() {
 
 test("only setup-benny is registered and the inventory includes it", async () => {
   const records = await listSkillRecords(root);
-  assert.equal(EXPECTED_SKILL_COUNT, 60);
+  assert.equal(EXPECTED_SKILL_COUNT, 61);
   assert.equal(records.length, EXPECTED_SKILL_COUNT);
   assert.equal(records.filter((record) => record.name === "setup-benny").length, 1);
   assert.equal(records.some((record) => record.name === "benny-triage-poll"), false);

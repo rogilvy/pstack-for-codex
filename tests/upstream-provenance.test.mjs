@@ -10,16 +10,16 @@ import { inventoryDirectory, sha256 } from "../scripts/generate-compatibility-re
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
-test("lock records the pinned source and exactly 554 unique SHA-256 entries", async () => {
+test("lock records the pinned source and exactly 643 unique SHA-256 entries", async () => {
   const lock = JSON.parse(await fs.readFile(path.join(root, "upstream.lock.json"), "utf8"));
   assert.equal(lock.source.repository, "https://github.com/cursor/plugins");
   assert.equal(lock.source.subdirectory, "pstack");
-  assert.equal(lock.source.commit, "005d8f6e8ec057b738adcd08a08b30db0478402d");
-  assert.equal(lock.source.version, "0.15.48");
+  assert.equal(lock.source.commit, "a19705b938adff9da71d626b13e8c7901370f8ef");
+  assert.equal(lock.source.version, "0.15.51");
   assert.equal(lock.source.license, "MIT");
-  assert.equal(lock.inventory.fileCount, 554);
-  assert.equal(lock.files.length, 554);
-  assert.equal(new Set(lock.files.map((file) => file.path)).size, 554);
+  assert.equal(lock.inventory.fileCount, 643);
+  assert.equal(lock.files.length, 643);
+  assert.equal(new Set(lock.files.map((file) => file.path)).size, 643);
   for (const file of lock.files) assert.match(file.sha256, /^[a-f0-9]{64}$/);
 });
 

@@ -58,17 +58,14 @@ test("refresh ledger pins every source addition, change and deletion", async () 
   const current = new Map(lock.files.map((entry) => [entry.path, entry.sha256]));
   const changed = [...current].filter(([name, hash]) => previous.get(name) !== hash);
   const deleted = [...previous].filter(([name]) => !current.has(name));
-  assert.equal(changed.length, 89);
-  assert.equal(deleted.length, 24);
+  assert.equal(changed.length, 102);
+  assert.equal(deleted.length, 0);
   assert.deepEqual(new Set(map.refreshDecisions.map((entry) => entry.path)), new Set([...changed, ...deleted].map(([name]) => name)));
   const additions = map.refreshDecisions.filter((entry) => entry.kind === "added").map((entry) => entry.path);
-  assert.deepEqual(additions.sort(), [
-    "skills/poteto-mode/worker.md",
-    "skills/reframe/SKILL.md",
-    "skills/statechart/scripts/janitor.ts",
-    "skills/statechart/scripts/kill.ts",
-    "skills/statechart/scripts/test/drawn.ts",
-  ]);
+  assert.equal(additions.length, 89);
+  assert.ok(additions.includes("skills/no-prose/SKILL.md"));
+  assert.ok(additions.includes("skills/statechart/scripts/lean/Extract.lean"));
+  assert.equal(additions.filter((name) => name.startsWith("skills/statechart/")).length, 88);
   for (const decision of map.refreshDecisions) {
     assert.equal(decision.oldSha256, previous.get(decision.path) ?? null);
     assert.equal(decision.newSha256, current.get(decision.path) ?? null);
