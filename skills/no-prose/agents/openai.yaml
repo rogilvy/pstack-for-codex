@@ -1,0 +1,8 @@
+interface:
+  display_name: "No Prose"
+  short_description: "Audit agent instructions and enforce rules in code."
+  default_prompt: "Use $no-prose for this request."
+policy:
+  products:
+    - CODEX
+  allow_implicit_invocation: false

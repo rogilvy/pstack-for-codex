@@ -1,0 +1,8 @@
+interface:
+  display_name: "Reframe"
+  short_description: "Find expert terminology and reframe a problem."
+  default_prompt: "Use $reframe for this request."
+policy:
+  products:
+    - CODEX
+  allow_implicit_invocation: false

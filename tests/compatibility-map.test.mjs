@@ -19,12 +19,12 @@ test("every locked upstream path has one complete compatibility entry", async ()
   const map = JSON.parse(await fs.readFile(path.join(root, "compatibility/pstack-map.json"), "utf8"));
   const result = validateCompatibility(lock, map);
   assert.deepEqual(result.errors, []);
-  assert.equal(map.entries.length, 573);
-  assert.equal(new Set(map.entries.map((entry) => entry.upstreamPath)).size, 573);
-  assert.equal(map.refreshDecisions.length, 469);
+  assert.equal(map.entries.length, 643);
+  assert.equal(new Set(map.entries.map((entry) => entry.upstreamPath)).size, 643);
+  assert.equal(map.refreshDecisions.length, 102);
   assert.deepEqual(
     Object.fromEntries(["added", "changed", "deleted-or-renamed"].map((kind) => [kind, map.refreshDecisions.filter((entry) => entry.kind === kind).length])),
-    { added: 411, changed: 51, "deleted-or-renamed": 7 },
+    { added: 89, changed: 13, "deleted-or-renamed": 0 },
   );
   for (const decision of map.refreshDecisions) {
     assert.ok(decision.disposition.length > 0);

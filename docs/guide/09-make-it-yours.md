@@ -26,7 +26,7 @@ Use the installed `skill-creator` when available, or ask Codex to follow the rep
 
 Use `$technical-writing` for documentation and `$unslop` for the final prose pass. Use the [authoring-a-skill playbook](../../skills/poteto-mode/playbooks/authoring-a-skill.md) when the change needs a full plan and evaluation.
 
-Use `$correct` when the same mistake has at least two examples. Prefer an architecture, type, lint, test, or tool constraint over a prose reminder. Use `$benchmark-checklist` before you preserve or publish a performance number.
+Use `$no-prose` to audit agent instructions, move enforceable rules into checks, and test what the remaining prose contributes. Use `$correct` when the same mistake has at least two examples. Prefer an architecture, type, lint, test, or tool constraint over a prose reminder. Use `$benchmark-checklist` before you preserve or publish a performance number.
 
 ## Generate the right verification skill
 

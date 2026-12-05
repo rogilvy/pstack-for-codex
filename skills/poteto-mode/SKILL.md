@@ -5,7 +5,7 @@ description: "poteto's agent style for concise, detailed responses, deliberate s
 
 # Poteto mode
 
-All delegation, lifecycle, isolation, history, connector, and capability behavior follows `references/codex-agent-runtime.md`. A playbook may narrow that contract but never broaden it.
+All delegation, lifecycle, isolation, history, connector, and capability behavior follows `references/codex-agent-runtime.md`. A playbook may narrow that contract but never broaden it. Include the absolute path to `worker.md` in each Poteto delegate’s kickoff alongside its scope and acceptance criteria.
 
 ## Codex session lifecycle
 

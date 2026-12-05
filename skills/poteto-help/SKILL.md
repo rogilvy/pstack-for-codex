@@ -37,6 +37,7 @@ The default answer is `$poteto-mode`, which runs most of the others when its ste
 |---|---|
 | Do any non-trivial task with rigor | [`$poteto-mode`](../poteto-mode/SKILL.md) |
 | Get a deeper prompt with expert methods, raw sources, and an outside check, without executing the task | [`$sharpen`](../sharpen/SKILL.md) |
+| Learn the technical terms for a problem and rewrite the description using verified sources | [`$reframe`](../reframe/SKILL.md) |
 | Catch up on this chat with every waiting call decidable from the reply alone | [`$ketchup`](../ketchup/SKILL.md) |
 | Get that catch-up as a subtitled video, with waiting calls in text | [`$ketchup-video`](../ketchup-video/SKILL.md) |
 | Know how code works now, or where new code should live | [`$how`](../how/SKILL.md) |
@@ -51,6 +52,7 @@ The default answer is `$poteto-mode`, which runs most of the others when its ste
 | Fix a bug test-first when a cheap local test exists | [`$tdd`](../tdd/SKILL.md) |
 | Apply TypeScript rules to `.ts` or `.tsx` work | [`$typescript-best-practices`](../typescript-best-practices/SKILL.md) |
 | Strip comments before review, using a reviewer that didn't write them | [`$no-comments`](../no-comments/SKILL.md) |
+| Replace redundant agent instructions with executable checks and test whether the remaining prose helps | [`$no-prose`](../no-prose/SKILL.md) |
 | Clean AI tells out of prose | [`$unslop`](../unslop/SKILL.md) |
 | Write docs, an RFC, a README, a PR description, or a commit message to a standard | [`$technical-writing`](../technical-writing/SKILL.md) |
 | Hear the last reply again in plain words | [`$bro`](../bro/SKILL.md) |
@@ -58,7 +60,7 @@ The default answer is `$poteto-mode`, which runs most of the others when its ste
 | Bring a verification skill and its feature map back in line with the app | [`$maintain-verification-skill`](../maintain-verification-skill/SKILL.md) |
 | Prove a scoped property with a formal verifier | [`$create-formal-verification-skill`](../create-formal-verification-skill/SKILL.md) |
 | Reconcile formal verification with code changes and distinguish drift from bugs | [`$maintain-formal-verification-skill`](../maintain-formal-verification-skill/SKILL.md) |
-| Show user-visible states in a chart checked by a TLA+ model | [`$statechart`](../statechart/SKILL.md) |
+| Chart a TLA+ model or audit a Lean 4 proof | [`$statechart`](../statechart/SKILL.md) |
 | Vet a performance number before reporting or acting on it | [`$benchmark-checklist`](../benchmark-checklist/SKILL.md) |
 | Run a large or cross-cutting change, or one to review after stepping away | [`$figure-it-out`](../figure-it-out/SKILL.md) |
 | Keep a decision log during a run, and review it afterward | [`$show-me-your-work`](../show-me-your-work/SKILL.md) |

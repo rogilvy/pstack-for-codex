@@ -61,6 +61,28 @@ test("statechart missing tools fail closed without invoking mise install", (cont
   assert.doesNotMatch(calls, /^install\b/m);
 });
 
+test("Lean statechart only attempts to install the toolchain after opt-in", { skip: process.platform !== "linux" && process.platform !== "darwin" }, (context) => {
+  const temporary = fs.mkdtempSync(path.join(os.tmpdir(), "statechart-lean-no-install-"));
+  context.after(() => fs.rmSync(temporary, { recursive: true, force: true }));
+  const log = path.join(temporary, "mise.log");
+  fs.writeFileSync(path.join(temporary, "mise"), '#!/bin/sh\nprintf "%s\\n" "$1" >> "$STATECHART_TEST_LOG"\nexit 1\n', { mode: 0o755 });
+  const launcher = path.join(root, "skills/statechart/scripts/statechart.ts");
+  const source = path.join(root, "skills/statechart/scripts/test/lean-corpus/Clean/Clean.lean");
+  const output = path.join(temporary, "out");
+  const env = { PATH: temporary, STATECHART_TEST_LOG: log };
+  for (const allowInstall of [false, true]) {
+    fs.writeFileSync(log, "");
+    const result = spawnSync(process.execPath, [launcher, source, "main", "--out", output], {
+      env: allowInstall ? { ...env, STATECHART_ALLOW_INSTALL: "1" } : env,
+      encoding: "utf8",
+    });
+    assert.equal(result.status, 2);
+    assert.match(result.stderr, /Cannot find Lean/);
+    assert.equal(fs.readFileSync(log, "utf8").trim(), allowInstall ? "where\ninstall" : "where");
+    assert.equal(fs.existsSync(output), false);
+  }
+});
+
 test("statechart retains compiler, launcher, bounded runs, and replay corpus", () => {
   for (const relative of ["scripts/statechart", "scripts/statechart.ts", "scripts/pipeline.ts", "scripts/worker.ts", "scripts/test/corpus/Login/chart.mmd", "references/render.md"]) {
     assert.ok(fs.statSync(path.join(root, "skills/statechart", relative)).isFile(), relative);

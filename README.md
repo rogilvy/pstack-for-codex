@@ -21,7 +21,7 @@ codex plugin list --json
 
 The current validation environment uses Codex CLI `0.167.0-alpha.4`. An installation listing is not proof of prompt-time skill dispatch. The release suite checks the installed artifact; start a new task to exercise skill discovery. See the release report for checks actually completed.
 
-All 59 skills require explicit invocation. Codex stores their full identities under the `pstack-for-codex` namespace. In a prompt, invoke a skill with its registered `$name`:
+All 61 skills require explicit invocation. Codex stores their full identities under the `pstack-for-codex` namespace. In a prompt, invoke a skill with its registered `$name`:
 
 ```text
 $poteto-mode add a --json flag to this command. Keep text output byte-identical. Verify both modes.
@@ -61,13 +61,15 @@ The other skills are useful when you want one specific operation:
 | [`$interrogate`](./skills/interrogate/SKILL.md) | Find bugs with executable repros and independent parent reruns; use verified model diversity when available. |
 | [`$tdd`](./skills/tdd/SKILL.md) | Reproduce a bug with a failing test before fixing it. |
 | [`$no-comments`](./skills/no-comments/SKILL.md) | Review comments and remove ones that do not earn their place. |
+| [`$reframe`](./skills/reframe/SKILL.md) | Find the technical terms for a problem and rewrite the description with verified sources. |
+| [`$no-prose`](./skills/no-prose/SKILL.md) | Audit agent instructions and turn enforceable rules into checks. |
 | [`$unslop`](./skills/unslop/SKILL.md) | Remove vague or machine-shaped prose. |
 | [`$show-me-your-work`](./skills/show-me-your-work/SKILL.md) | Keep a reviewable `decisions.tsv` trail. |
 | [`$setup-benny`](./skills/setup-benny/SKILL.md) | Inspect or configure the dormant Benny polling pack. |
 | [`$make-bot-ui`](./skills/make-bot-ui/SKILL.md) | Build a local UI for an authenticated user-owned webhook. |
 | [`$create-formal-verification-skill`](./skills/create-formal-verification-skill/SKILL.md) | Generate a project check for a high-value property, with explicit scope and a failing control. |
 | [`$maintain-formal-verification-skill`](./skills/maintain-formal-verification-skill/SKILL.md) | Reconcile formal checks with changed code and rerun them. |
-| [`$statechart`](./skills/statechart/SKILL.md) | Check a bounded TLA+ model and draw states and counterexample paths in the reader's terms. |
+| [`$statechart`](./skills/statechart/SKILL.md) | Draw a bounded TLA+ model or chart the lemmas and proof steps of a Lean 4 theorem. |
 | [`$ketchup-video`](./skills/ketchup-video/SKILL.md) | Summarize the task as a short subtitled video, with pending decisions in text. |
 
 Browse the [complete skill directory](./skills/) or read the [pstack guide](./docs/guide/README.md).
@@ -106,7 +108,7 @@ npm test
 
 `npm test` is the release entry point, including the installed-artifact smoke check. Set `PSTACK_CODEX_APP_BINARY` to the desktop app's bundled Codex executable to include it alongside the CLI in the hook-fingerprint checks. These checks disable remote discovery only in their disposable test processes and leave hook trust unchanged. An existing Bun package cache can be supplied through `BUN_INSTALL_CACHE_DIR` for offline installation. For bounded offline work use `npm run verify:offline`; it does not establish installation or prompt-time dispatch. The old `orch` CLI is removed: orchestration now follows the agentic playbook.
 
-The statechart compiler supports Node.js 22.18+, Bun 1.1.5+, or Deno 2+. Live model checking additionally requires Java 11+ and TLC 1.7.4. Installing these tools is opt-in, not a plugin-install side effect. An offline compiler test does not prove a live TLC run. Missing dependencies must be reported with the skill's fallback or blocker.
+The statechart compiler supports Node.js 22.18+, Bun 1.1.5+, or Deno 2+. Live TLA+ model checking requires Java 11+ and TLC 1.7.4. Live proof extraction requires Lean v4.34.1. Installing these tools is opt-in, not a plugin-install side effect. An offline compiler test does not prove a live TLC run. Missing dependencies must be reported with the skill's fallback or blocker.
 
 ## Update or remove
 
@@ -138,5 +140,9 @@ See [Codex adaptation notes](./docs/codex-adaptation.md) for the behavioral chan
 ## License
 
 MIT. See [LICENSE](./LICENSE) and [NOTICE](./NOTICE).
+
+The 0.7.0 refresh tracks upstream pstack 0.15.51. It adds explicit-only `$no-prose`, strengthens Eval with paired controls and repeat trials, and adds Lean 4 proof diagrams to Statechart.
+
+The 0.6.0 refresh tracks upstream pstack 0.15.48 at `005d8f6e8ec057b738adcd08a08b30db0478402d`. It adds the explicit-only `$reframe` skill and updates Statechart rendering, diagnostics, and worker cleanup. The Codex orchestration playbook, plan checker, and installed PR watcher remain available.
 
 The 0.5.0 refresh tracks upstream pstack 0.15.36 at `6b0300214a09fd6029cfb7077043125758cd1fd2`. It includes 58 upstream skills plus the Codex-only `$setup-benny`, adds formal verification, statecharts, and video catch-ups, and updates executable review and agentic orchestration. Codex authority, explicit-only discovery, profile inheritance, and supported history access remain enforced.

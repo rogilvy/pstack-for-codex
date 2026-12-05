@@ -44,7 +44,7 @@ Run `$maintain-formal-verification-skill` after relevant merges or refactors. It
 $statechart what the user sees when they edit a note offline.
 ```
 
-`$statechart` checks a TLA+ model and generates a Mermaid chart with counterexample paths in the reader's terms. Reproduce a model finding in real code before calling it a product bug. State the model's bounds, hidden transitions, and any unchecked rules.
+`$statechart` checks a TLA+ model and generates a Mermaid chart with counterexample paths in the reader's terms. Reproduce a model finding in real code before calling it a product bug. State the model's bounds, hidden transitions, and any unchecked rules. With Lean 4, use `$statechart` to draw a theorem’s dependencies and proof steps. The audit reports custom axioms, incomplete proofs, and failing steps.
 
 The compiler supports Node.js 22.18+, Bun 1.1.5+, or Deno 2+. Live checks require Java 11+ and TLC 1.7.4, installed only with opt-in. A missing checker or renderer is a declared limitation, not a reason to invent evidence.
 
