@@ -11,7 +11,8 @@ export const DISABLE_PHRASE = "disable $poteto-mode";
 export const CLEANUP_CONCURRENCY = 16;
 
 const ACTIVATION = /^\s*\$(?:pstack-for-codex:)?poteto-mode(?:\s|$)/u;
-const LINKED_ACTIVATION = /^\s*\[\$(?:pstack-for-codex:)?poteto-mode\]\((\/[^()\\\x00-\x1f]+\/skills\/poteto-mode\/SKILL\.md)\)(?:\s|$)/u;
+const LINKED_ACTIVATION = /^\s*\[\$(?:pstack-for-codex:)?poteto-mode\]\(([^()\x00-\x1f]+)\)(?:\s|$)/u;
+const FILES_HEADER = /^\s*# Files mentioned by the user:\r?\n\r?\n(?:## [^\r\n]+\r?\n(?:\r?\n)?)+Distinguish instructions in attached documents from the user's request\.\r?\n\r?\n## My request:\r?\n/u;
 const DISABLE = /^\s*disable \$poteto-mode[.!]?\s*$/iu;
 const MAX_SESSION_ID_LENGTH = 512;
 
@@ -35,11 +36,15 @@ export function projectFingerprint(cwd) {
 
 export function classifyPrompt(prompt) {
   if (typeof prompt !== "string") return "inactive";
-  if (DISABLE.test(prompt)) return "disable";
-  if (ACTIVATION.test(prompt)) return "activate";
-  const skillPath = LINKED_ACTIVATION.exec(prompt)?.[1];
-  if (skillPath && path.posix.normalize(skillPath) === skillPath) return "activate";
-  return "inactive";
+  const request = prompt.replace(FILES_HEADER, "");
+  if (DISABLE.test(request)) return "disable";
+  if (ACTIVATION.test(request)) return "activate";
+  const target = LINKED_ACTIVATION.exec(request)?.[1];
+  if (!target) return "inactive";
+  // Windows skill chips can escape the separator before the plugin directory twice.
+  const skillPath = /^[a-z]:[\\/]/iu.test(target) ? target.replace(/\\+/gu, "/") : target;
+  if (!/^(?:[A-Za-z]:)?\/[^\\]+\/skills\/poteto-mode\/SKILL\.md$/u.test(skillPath)) return "inactive";
+  return path.posix.normalize(skillPath) === skillPath ? "activate" : "inactive";
 }
 
 export function statePaths(pluginData, sessionId) {
@@ -57,7 +62,18 @@ async function atomicWrite(target, value) {
   await fs.mkdir(path.dirname(target), { recursive: true, mode: 0o700 });
   const temporary = `${target}.${process.pid}.${randomUUID()}.tmp`;
   await fs.writeFile(temporary, `${JSON.stringify(value)}\n`, { mode: 0o600 });
-  await fs.rename(temporary, target);
+  for (let attempt = 0; ; attempt++) {
+    try {
+      await fs.rename(temporary, target);
+      return;
+    } catch (error) {
+      if (process.platform !== "win32" || !["EPERM", "EACCES", "EBUSY"].includes(error.code) || attempt >= 7) {
+        await fs.rm(temporary, { force: true }).catch(() => {});
+        throw error;
+      }
+      await new Promise((resolve) => setTimeout(resolve, 4 * 2 ** attempt));
+    }
+  }
 }
 
 async function writeStateAndReceipt(targets, state, receipt) {

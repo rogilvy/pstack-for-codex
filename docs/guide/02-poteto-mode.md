@@ -30,7 +30,7 @@ Use `$in-your-own-words` for a plain restatement of a noisy report. Use `$sharpe
 
 ## Understand session state
 
-Start the prompt with `$poteto-mode`, `$pstack-for-codex:poteto-mode`, or the Codex skill chip. The chip serializes as a Markdown link with either exact label and a normalized absolute local path ending in `/skills/poteto-mode/SKILL.md`. Quoted examples, casual mentions, and links to other skills do not activate the mode.
+When you attach files, the app puts its file list and notice before your request. Start your request with `$poteto-mode`, `$pstack-for-codex:poteto-mode`, or the Codex skill chip. The chip serializes as a Markdown link with either exact label and a normalized absolute local path ending in `/skills/poteto-mode/SKILL.md`. Windows drive paths may include doubled backslashes in the chip. Quoted examples, casual mentions, and links to other skills do not activate the mode.
 
 The explicit invocation always applies to the current turn. Trusted hooks can persist Poteto Mode for later turns in the same session. The hook state is keyed by session and project, expires, and does not authorize new actions.
 
