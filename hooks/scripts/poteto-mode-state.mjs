@@ -36,8 +36,8 @@ export function projectFingerprint(cwd) {
 
 export function classifyPrompt(prompt) {
   if (typeof prompt !== "string") return "inactive";
-  if (DISABLE.test(prompt)) return "disable";
   const request = prompt.replace(FILES_HEADER, "");
+  if (DISABLE.test(request)) return "disable";
   if (ACTIVATION.test(request)) return "activate";
   const target = LINKED_ACTIVATION.exec(request)?.[1];
   if (!target) return "inactive";

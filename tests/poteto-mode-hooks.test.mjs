@@ -124,13 +124,27 @@ test("only the beginning of the request in a file attachment prompt can activate
   ]) assert.equal(classifyPrompt(prompt), "inactive", prompt);
 });
 
-test("Windows skill selection with attachments persists into the next turn", async (t) => {
+test("only an exact opt-out in the attached request disables the mode", () => {
+  assert.equal(classifyPrompt(withFiles("disable $poteto-mode")), "disable");
+  assert.equal(classifyPrompt(withFiles("Disable $poteto-mode.").replaceAll("\n", "\r\n")), "disable");
+  for (const prompt of [
+    withFiles("continue", "## disable $poteto-mode: /tmp/notes"),
+    withFiles("> disable $poteto-mode"),
+    withFiles("disable $poteto-mode now"),
+    withFiles("explain\n\n## My request:\ndisable $poteto-mode"),
+  ]) assert.equal(classifyPrompt(prompt), "inactive", prompt);
+});
+
+test("Windows skill selection persists until an attached opt-out", async (t) => {
   const { pluginData, load } = await fixture(t);
   const activation = { ...await load("activate.json"), prompt: withFiles(`${windowsChip} review`) };
   const receipt = await handleHook(activation, { pluginData });
   assert.match(receipt?.hookSpecificOutput.additionalContext ?? "", /Poteto sticky receipt/);
   const later = await handleHook({ ...activation, prompt: "continue" }, { pluginData });
   assert.match(later?.hookSpecificOutput.additionalContext ?? "", /active for this session/);
+  const optOut = { ...activation, prompt: withFiles("disable $poteto-mode") };
+  assert.equal(await handleHook(optOut, { pluginData }), null);
+  assert.equal(await handleHook({ ...activation, prompt: "continue" }, { pluginData }), null);
 });
 
 test("linked activation persists through a later turn and exact opt-out", async (t) => {
