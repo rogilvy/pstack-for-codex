@@ -65,3 +65,24 @@ test("Antigravity manifest matches plugin metadata and ships enabled", async () 
   const logoStat = await fs.stat(path.join(root, agManifest.logo));
   assert.ok(logoStat.isFile());
 });
+
+test("Codex-only setup skills declare explicit fail-closed guards for non-Codex hosts", async () => {
+  for (const skill of ["setup-pstack", "setup-benny"]) {
+    const content = await fs.readFile(path.join(root, "skills", skill, "SKILL.md"), "utf8");
+    const frontmatter = content.match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? "";
+    assert.match(frontmatter, /^description:\s*"Codex-only:.*fail closed on non-Codex hosts\."$/m, skill);
+    assert.match(content, /## Host boundary \(Codex-only\)/, skill);
+    assert.match(content, /Antigravity or any other non-Codex host, \*\*fail closed\*\*/i, skill);
+    assert.match(content, /without .*\.codex\//i, skill);
+  }
+});
+
+test("README documents clean tracked-export install and Antigravity discovery semantics", async () => {
+  const readme = await fs.readFile(path.join(root, "README.md"), "utf8");
+  assert.match(readme, /git -C \/path\/to\/pstack-for-codex archive HEAD/);
+  assert.match(readme, /copies the entire target directory/i);
+  assert.match(readme, /explicit-only.*`agents\/openai\.yaml`/i);
+  assert.match(readme, /Antigravity ignores `agents\/openai\.yaml` and automatically discovers all 61/i);
+  assert.match(readme, /setup-pstack` and `setup-benny` are installed and discoverable/i);
+  assert.match(readme, /prove packaging and discovery only/i);
+});
