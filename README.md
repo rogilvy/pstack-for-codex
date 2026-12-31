@@ -29,6 +29,24 @@ $poteto-mode add a --json flag to this command. Keep text output byte-identical.
 
 Start a new task after installation so Codex reloads the plugin catalog. See [Set up pstack](./docs/guide/01-setup.md) for the complete walkthrough.
 
+### Antigravity
+
+This repository also ships `.antigravity-plugin/plugin.json` (enabled by default). Because `agy plugin install <dir>` copies the entire target directory (including `.git/`, dependencies, and untracked files), export tracked files first with `git archive HEAD`:
+
+```bash
+export_dir="$(mktemp -d)"
+trap 'rm -rf "$export_dir"' EXIT
+git -C /path/to/pstack-for-codex archive HEAD | tar -x -C "$export_dir"
+agy plugin validate "$export_dir"
+agy plugin install "$export_dir"
+```
+
+Activation differs between hosts: Codex enforces explicit-only `$name` invocation via `agents/openai.yaml` (`allow_implicit_invocation: false`), while Antigravity ignores `agents/openai.yaml` and automatically discovers all 61 installed skill descriptions while the plugin is enabled.
+
+- `hooks/hooks.json` is not loaded by Antigravity (Antigravity reads hooks only from a root `hooks.json`).
+- `setup-pstack` and `setup-benny` are installed and discoverable in the 61-skill Antigravity bundle, are unsupported on Antigravity, and declare Codex-only fail-closed guards so they stop without modifying `.codex/` paths if selected on a non-Codex host.
+- `agy plugin validate` and `agy plugin list --json` prove packaging and discovery only, not prompt-time invocation behavior in an authenticated Antigravity turn.
+
 ## Optional agent profiles
 
 The skills work without custom agent profiles. Use `$setup-pstack` only when you want to install the two optional profiles:

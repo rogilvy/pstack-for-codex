@@ -1,6 +1,6 @@
 ---
 name: setup-pstack
-description: "Install, update, remove, or inspect optional Codex agent profiles for pstack, including explicit model-role configuration. Use for setup-pstack or requests to configure pstack agents and models."
+description: "Codex-only: install, update, remove, or inspect optional Codex CLI agent profiles (.codex/agents/*.toml) for pstack. Use only in Codex runtimes for explicit $setup-pstack requests; fail closed on non-Codex hosts."
 ---
 
 # Setup pstack for Codex
@@ -8,6 +8,10 @@ description: "Install, update, remove, or inspect optional Codex agent profiles 
 Install optional custom-agent profiles without making them part of the plugin manifest. Codex loads project profiles from `.codex/agents/*.toml` and user profiles from `~/.codex/agents/*.toml`. This skill's `agents/openai.yaml` is UI metadata only.
 
 Read `references/model-profile.md` before changing configuration. The portable prompts in the owning skills remain authoritative and work without installed profiles.
+
+## Host boundary (Codex-only)
+
+This skill is supported **only** in Codex runtimes, which load custom agent profiles from `.codex/agents/*.toml` and `~/.codex/agents/*.toml`. On Antigravity or any other non-Codex host, **fail closed**: stop immediately without running `scripts/manage-agents.mjs` or writing `.codex/agents/` or receipt files, report that `setup-pstack` is Codex-only and unsupported on the current host, and note that portable skill prompts work without Codex agent profiles.
 
 ## Safety contract
 

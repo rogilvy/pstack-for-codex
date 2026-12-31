@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { promises as fs } from "node:fs";
 import os from "node:os";
@@ -191,4 +191,59 @@ test("clean Codex profile installs, validates, and tears down the complete plugi
   assert.deepEqual(await filesBelow(path.join(codexHome, "plugins/cache/pstack-for-codex-local")), []);
   assert.equal(await pathExists(path.join(projectRoot, ".codex/pstack-for-codex-agent-receipt.json")), false);
   assert.equal(await pathExists(path.join(userHome, ".codex/pstack-for-codex-agent-receipt.json")), false);
+});
+
+test("Antigravity installs cleanly from a tracked git archive export", { skip: !enabled }, async (context) => {
+  const probe = spawnSync("agy", ["plugin", "help"], { encoding: "utf8" });
+  if (probe.error?.code === "ENOENT") {
+    context.skip("Antigravity CLI (agy) is unavailable");
+    return;
+  }
+
+  const temporary = await fs.mkdtemp(path.join(os.tmpdir(), "pstack-agy-smoke-"));
+  context.after(() => fs.rm(temporary, { recursive: true, force: true }));
+  const exportDir = path.join(temporary, "export");
+  const isolatedHome = path.join(temporary, "home");
+  await Promise.all([
+    fs.mkdir(exportDir, { recursive: true }),
+    fs.mkdir(isolatedHome, { recursive: true }),
+  ]);
+
+  const archive = execFileSync("git", ["-C", root, "archive", "HEAD"], { maxBuffer: 64 * 1024 * 1024 });
+  execFileSync("tar", ["-x", "-C", exportDir], { input: archive });
+  assert.ok(await pathExists(path.join(exportDir, ".antigravity-plugin/plugin.json")));
+  assert.ok(await pathExists(path.join(exportDir, "assets/logo.png")));
+  assert.equal(await pathExists(path.join(exportDir, ".git")), false);
+  assert.equal(await pathExists(path.join(exportDir, "node_modules")), false);
+
+  const env = { ...process.env, HOME: isolatedHome };
+  const validate = spawnSync("agy", ["plugin", "validate", exportDir], { env, encoding: "utf8" });
+  assert.equal(validate.status, 0, validate.stderr || validate.stdout);
+
+  const install = spawnSync("agy", ["plugin", "install", exportDir], { env, encoding: "utf8" });
+  assert.equal(install.status, 0, install.stderr || install.stdout);
+
+  const listed = spawnSync("agy", ["plugin", "list", "--json"], { env, encoding: "utf8" });
+  assert.equal(listed.status, 0, listed.stderr || listed.stdout);
+  const plugins = JSON.parse(listed.stdout);
+  const entry = plugins.find((plugin) => plugin.name === "pstack-for-codex");
+  assert.ok(entry, "pstack-for-codex must appear in agy plugin list --json");
+  assert.equal(entry.enabled, true);
+  assert.equal(entry.skills.length, 61);
+  for (const expectedSkill of [
+    "principle-migrate-callers-delete-legacy-apis",
+    "principle-separate-shared-state",
+    "setup-pstack",
+    "setup-benny",
+  ]) {
+    assert.ok(entry.skills.includes(expectedSkill), `missing skill ${expectedSkill}`);
+  }
+
+  const installedDir = path.join(isolatedHome, ".gemini/config/plugins/pstack-for-codex");
+  assert.ok(await pathExists(path.join(installedDir, ".antigravity-plugin/plugin.json")));
+  assert.ok(await pathExists(path.join(installedDir, "skills/poteto-mode/references/codex-agent-runtime.md")));
+  assert.equal(await pathExists(path.join(installedDir, ".git")), false);
+  assert.equal(await pathExists(path.join(installedDir, "node_modules")), false);
+
+  context.diagnostic("Antigravity tracked-export install smoke verified packaging and discovery only; prompt-time invocation in an authenticated agent turn was not exercised");
 });

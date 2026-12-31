@@ -1,11 +1,15 @@
 ---
 name: setup-benny
-description: "Install, inspect, upgrade, or remove the dormant Benny polling pack for Codex. Use when configuring Benny's Slack, tracker, repository, control adapter, canonical state, canaries, or two paused automations."
+description: "Codex-only: install, inspect, upgrade, or remove the dormant Benny polling pack (.codex/automations/benny/) for Codex. Use only in Codex runtimes for explicit $setup-benny requests; fail closed on non-Codex hosts."
 ---
 
 # Set up Benny for Codex
 
 Benny is an optional, dormant automation pack. Setup never activates external writes. Operational instructions are copied from `../../automations/benny/` into the target project at `.codex/automations/benny/`; they are not registered skills. Read that pack's `FOR_AGENTS.md` and `README.md` before any setup action.
+
+## Host boundary (Codex-only)
+
+This skill is supported **only** in Codex runtimes, which use `.codex/automations/benny/`, `.codex/benny/`, and the Codex automation surface. On Antigravity or any other non-Codex host, **fail closed**: stop immediately without copying `automations/benny/`, writing `.codex/benny/`, or creating automations, and report that `setup-benny` is Codex-only and unsupported on the current host.
 
 ## Authority and ownership
 

@@ -1,0 +1,17 @@
+{
+  "name": "pstack-for-codex",
+  "displayName": "pstack for Codex",
+  "version": "0.7.0",
+  "description": "Engineering workflows derived from pstack: 61 skills and 23 Poteto Mode playbooks for planning, architecture, review, verification, and orchestration.",
+  "logo": "assets/logo.png",
+  "author": {
+    "name": "pstack-for-codex maintainers"
+  },
+  "homepage": "https://github.com/rogilvy/pstack-for-codex",
+  "repository": "https://github.com/rogilvy/pstack-for-codex",
+  "suggestedPrompts": [
+    "Use poteto-mode for this engineering task.",
+    "Use architect to design this change before implementation.",
+    "Use blast-radius to assess what this change could break."
+  ]
+}
