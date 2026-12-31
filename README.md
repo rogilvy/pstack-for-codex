@@ -29,6 +29,17 @@ $poteto-mode add a --json flag to this command. Keep text output byte-identical.
 
 Start a new task after installation so Codex reloads the plugin catalog. See [Set up pstack](./docs/guide/01-setup.md) for the complete walkthrough.
 
+### Antigravity
+
+This repository also ships `.antigravity-plugin/plugin.json` (enabled by default) so it can be validated and installed in Antigravity from a local checkout:
+
+```bash
+agy plugin validate /path/to/pstack-for-codex
+agy plugin install /path/to/pstack-for-codex
+```
+
+Codex-specific lifecycle hooks (`hooks/hooks.json`) and Codex-only setup skills (`setup-pstack`, `setup-benny`) are unused on Antigravity; the core workflows remain available without changing Codex behavior.
+
 ## Optional agent profiles
 
 The skills work without custom agent profiles. Use `$setup-pstack` only when you want to install the two optional profiles:

@@ -36,3 +36,32 @@ test("manifest validation rejects unsupported fields and unsafe paths", async (c
   assert.match(errors.join("\n"), /unsupported manifest field: agents/);
   assert.match(errors.join("\n"), /skills path must be \.\/skills\//);
 });
+
+test("Antigravity manifest matches plugin metadata and ships enabled", async () => {
+  const codexManifest = JSON.parse(await fs.readFile(path.join(root, ".codex-plugin/plugin.json"), "utf8"));
+  const agManifest = JSON.parse(await fs.readFile(path.join(root, ".antigravity-plugin/plugin.json"), "utf8"));
+  const allowedKeys = new Set([
+    "name",
+    "displayName",
+    "version",
+    "description",
+    "logo",
+    "author",
+    "homepage",
+    "repository",
+    "suggestedPrompts",
+    "disabled",
+  ]);
+
+  for (const key of Object.keys(agManifest)) {
+    assert.ok(allowedKeys.has(key), `unsupported Antigravity manifest field: ${key}`);
+  }
+  assert.equal(agManifest.name, codexManifest.name);
+  assert.equal(agManifest.version, codexManifest.version);
+  assert.equal(typeof agManifest.description, "string");
+  assert.ok(agManifest.description.trim().length > 0);
+  assert.notEqual(agManifest.disabled, true);
+  assert.equal(agManifest.logo, "assets/logo.png");
+  const logoStat = await fs.stat(path.join(root, agManifest.logo));
+  assert.ok(logoStat.isFile());
+});
