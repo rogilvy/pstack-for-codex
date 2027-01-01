@@ -1,6 +1,6 @@
 # Release evaluation evidence
 
-This directory is the release ledger for `pstack-for-codex` version `0.7.0`, derived from upstream pstack `0.15.51` at `a19705b938adff9da71d626b13e8c7901370f8ef`. The immutable upstream file inventory is [`../upstream.lock.json`](../upstream.lock.json); [`cases/coverage.yaml`](cases/coverage.yaml) maps all 60 upstream skills and all 22 upstream playbooks plus the retained Codex orchestration playbook, while [`cases/representative.yaml`](cases/representative.yaml) covers direct, indirect, incomplete-input, negative-trigger, unsupported-capability, setup, hook, and connector boundaries.
+This directory is the release ledger for `pstack-for-codex` version `0.7.1`, derived from upstream pstack `0.15.51` at `a19705b938adff9da71d626b13e8c7901370f8ef`. The immutable upstream file inventory is [`../upstream.lock.json`](../upstream.lock.json); [`cases/coverage.yaml`](cases/coverage.yaml) maps all 60 upstream skills and all 22 upstream playbooks plus the retained Codex orchestration playbook, while [`cases/representative.yaml`](cases/representative.yaml) covers direct, indirect, incomplete-input, negative-trigger, unsupported-capability, setup, hook, and connector boundaries.
 
 ## Recorded environment
 
