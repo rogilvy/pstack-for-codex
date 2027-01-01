@@ -159,6 +159,8 @@ See [Codex adaptation notes](./docs/codex-adaptation.md) for the behavioral chan
 
 MIT. See [LICENSE](./LICENSE) and [NOTICE](./NOTICE).
 
+The 0.7.1 native release adds the Antigravity plugin manifest and Codex-only setup guards introduced since 0.7.0. It aligns the native package version with the ChatGPT edition while retaining the Codex lifecycle hooks, explicit-only skill metadata, and upstream pstack 0.15.51.
+
 The 0.7.0 refresh tracks upstream pstack 0.15.51. It adds explicit-only `$no-prose`, strengthens Eval with paired controls and repeat trials, and adds Lean 4 proof diagrams to Statechart.
 
 The 0.6.0 refresh tracks upstream pstack 0.15.48 at `005d8f6e8ec057b738adcd08a08b30db0478402d`. It adds the explicit-only `$reframe` skill and updates Statechart rendering, diagnostics, and worker cleanup. The Codex orchestration playbook, plan checker, and installed PR watcher remain available.

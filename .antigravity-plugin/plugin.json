@@ -1,7 +1,7 @@
 {
   "name": "pstack-for-codex",
   "displayName": "pstack for Codex",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "description": "Engineering workflows derived from pstack: 61 skills and 23 Poteto Mode playbooks for planning, architecture, review, verification, and orchestration.",
   "logo": "assets/logo.png",
   "author": {
